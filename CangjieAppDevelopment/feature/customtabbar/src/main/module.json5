@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "customtabbar",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

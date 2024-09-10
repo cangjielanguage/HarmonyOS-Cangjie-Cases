@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "addressexchange",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

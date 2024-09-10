@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from npm package"
+    },
+    {
+      "name": "custom_tab_home",
+      "value": "首页"
+    },
+    {
+      "name": "custom_tab_news",
+      "value": "新品"
+    },
+    {
+      "name": "custom_tab_community",
+      "value": "社区"
+    },
+    {
+      "name": "custom_tab_shopping_cart",
+      "value": "购物车"
+    },
+    {
+      "name": "custom_tab_mine",
+      "value": "我的"
+    }
+  ]
+}

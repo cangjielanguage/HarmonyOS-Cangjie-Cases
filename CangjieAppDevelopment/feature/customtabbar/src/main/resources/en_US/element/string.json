@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "page_show",
+      "value": "page from npm package"
+    },
+    {
+      "name": "custom_tab_home",
+      "value": "Home"
+    },
+    {
+      "name": "custom_tab_news",
+      "value": "News"
+    },
+    {
+      "name": "custom_tab_community",
+      "value": "Community"
+    },
+    {
+      "name": "custom_tab_shopping_cart",
+      "value": "Cart"
+    },
+    {
+      "name": "custom_tab_mine",
+      "value": "Mine"
+    }
+  ]
+}
