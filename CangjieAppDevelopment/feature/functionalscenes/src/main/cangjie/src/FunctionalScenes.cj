@@ -118,23 +118,30 @@ public class FunctionalScenes {
                 ForEach(TAB_DATA, itemGeneratorFunc: { tabItem: TabDataModel, index: Int64 =>
                     TabContent() {
                         Column() {
-                            List() {    //FIXME: 仓颉暂不支持 WaterFlow，只能先用List
-                                LazyForEach(this.dataSource, itemGeneratorFunc: { item: SceneModuleInfo, index =>
-                                    ListItem() {
-                                        if (tabItem.navData == "全部" || tabItem.navData == item.category) {
-                                            MethodPoints(listData: item)
+                            if (this.dataSource.totalCount() == 0) {
+                                Text("暂无示例，敬请期待")
+                                    .fontWeight(FontWeight.Bold)
+                                    .fontSize(20)
+                                    .fontColor(0x1F1F1F)
+                                    .padding(top: 20)
+                            } else {
+                                List() {    //FIXME: 仓颉暂不支持 WaterFlow，只能先用List
+                                    LazyForEach(this.dataSource, itemGeneratorFunc: { item: SceneModuleInfo, index =>
+                                        ListItem() {
+                                            if (tabItem.navData == "全部" || tabItem.navData == item.category) {
+                                                MethodPoints(listData: item)
+                                            }
                                         }
-                                    }
-                                })
+                                    })
+                                }
+                                .nestedScroll(NestedScrollOptions(NestedScrollMode.PARENT_FIRST, NestedScrollMode.SELF_FIRST))
+                                .cachedCount(1)
+                                .width(100.percent)
+                                .scrollBar(BarState.Off)
+
+                                // TODO: 由于TabContent无法将元素顶部对齐，此处使用 Blank 将元素挤到顶部。
+                                Blank().layoutWeight(1)
                             }
-                            .nestedScroll(NestedScrollOptions(NestedScrollMode.PARENT_FIRST, NestedScrollMode.SELF_FIRST))
-                            .cachedCount(1)
-                            .width(100.percent)
-                            .scrollBar(BarState.Off)
-
-                            // TODO: 由于TabContent无法将元素顶部对齐，此处使用 Blank 将元素挤到顶部。
-                            Blank().layoutWeight(1)
-
                         }
                     }
                     .backgroundColor(0xF1F1F1)
