@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "modalwindow",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

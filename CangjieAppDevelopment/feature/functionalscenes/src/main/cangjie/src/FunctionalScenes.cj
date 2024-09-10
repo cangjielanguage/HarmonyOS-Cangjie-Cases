@@ -199,6 +199,7 @@ class MethodPoints {
                 Column() {
                     Image(this.listData.imageSrc)
                         .objectFit(ImageFit.Contain)
+                        .shadow(radius: 8)
                 }
                 .width(45.percent)
             }

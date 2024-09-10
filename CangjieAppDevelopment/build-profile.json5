@@ -51,6 +51,10 @@
     {
       "name": "addressexchange",
       "srcPath": "./feature/addressexchange"
+    },
+    {
+      "name": "modalwindow",
+      "srcPath": "./feature/modalwindow"
     }
   ]
 }

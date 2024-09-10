@@ -14,8 +14,10 @@ import functionalscenes.model.SceneModuleInfo
 // FIXME：仓颉暂不支持动态加载能力，需要提前import要加载的Page
 import customtabbar.view.CustomTabBarPage
 import addressexchange.view.AddressExchangeView
+import modalwindow.ModalWindowView
 
 public let waterFlowData: Array<SceneModuleInfo> = [
     SceneModuleInfo(imageSrc: @r(app.media.custom_tabbar), name: "自定义TabBar页签", appUri: "CustomTabBarPage", category: "UI布局", ratingNumber: 1),
-    SceneModuleInfo(imageSrc: @r(app.media.address_exchange), name: "地址交换动画", appUri: "AddressExchangeView", category: "动效", ratingNumber: 2)
+    SceneModuleInfo(imageSrc: @r(app.media.address_exchange), name: "地址交换动画", appUri: "AddressExchangeView", category: "动效", ratingNumber: 2),
+    SceneModuleInfo(imageSrc: @r(app.media.modal_window), name: "全屏登录页面", appUri: "ModalWindowView", category: "UI布局", ratingNumber: 1)
 ]
