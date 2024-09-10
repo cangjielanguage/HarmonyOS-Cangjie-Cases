@@ -10,6 +10,12 @@
 
 ## 案例目录
 
+### 3.全屏登录页面案例
+
+本例介绍各种应用登录页面。在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。[详细说明文档](./CangjieAppDevelopment/feature/modalwindow/README.md)。
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/modal_window.gif" width="200">
+
 ### 2.自定义TabBar页签案例
 
 TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不一样的TabBar样式，Tab组件自带的TabBar属性对于部分效果无法满足，如页签中间显示一圈圆弧外轮廓等，
