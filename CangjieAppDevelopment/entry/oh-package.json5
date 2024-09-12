@@ -10,7 +10,8 @@
     "functionalscenes": "file:../feature/functionalscenes",
     "customtabbar": "file:../feature/customtabbar",
     "addressexchange": "file:../feature/addressexchange",
-    "modalwindow": "file:../feature/modalwindow"
+    "modalwindow": "file:../feature/modalwindow",
+    "secondarylinkage": "file:../feature/secondarylinkage"
   }
 }
 

@@ -11,6 +11,7 @@
   customtabbar = {path = "../../../../feature/customtabbar/src/main/cangjie", version = "1.0.0"}
   addressexchange = {path = "../../../../feature/addressexchange/src/main/cangjie", version = "1.0.0"}
   modalwindow = {path = "../../../../feature/modalwindow/src/main/cangjie", version = "1.0.0"}
+  secondarylinkage = {path = "../../../../feature/secondarylinkage/src/main/cangjie", version = "1.0.0"}
 
 [package]
   cjc-version = "0.48.2"

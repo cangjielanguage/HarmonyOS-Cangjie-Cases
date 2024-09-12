@@ -10,6 +10,67 @@
 
 ## 案例目录
 
+### 9.二级联动实现案例
+
+二级联动是指一个列表（一级列表）的选择结果，来更新另一个列表（二级列表）的选项。二级联动的方案可以参考此[详细说明文档](./CangjieAppDevelopment/feature/secondarylinkage/README.md)。
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/secondary_linkage.gif">
+
+### ~~8.阻塞事件冒泡案例【暂不支持】~~
+
+仓颉缺少：
+
+1. 触摸测试控制：`hitTestBehavior` 属性
+
+期望效果：
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/event_propagation.gif" width="200">
+
+### ~~7.图片缩放效果实现案例【暂不支持】~~
+
+仓颉缺少：
+
+1. 手势处理的支持：包括`gesture` 属性及 `TapGesture`、`PinchGesture`、`PanGesture` 等接口；
+
+期望效果：
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/image_viewer.gif" width="200">
+
+### ~~6.主页瀑布流实现案例【暂不支持】~~
+
+仓颉缺少：
+
+1. `WaterFlow` 组件
+
+期望效果：
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/functional_scenes.gif" width="200">
+
+
+目前使用 List 组件替代，详情可编译、安装本 APP 体验。
+
+
+### ~~5.滑动页面信息隐藏与组件位移效果案例【暂不支持】~~
+
+仓颉缺少：
+
+1. `SideBarContainer` 组件
+
+期望效果：
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/slide_to_hide_and_displace.gif" width="200">
+
+### ~~4.MpChart图表实现案例【暂不支持】~~
+
+仓颉缺少：
+
+1. `MpChart` 三方库：[仓颉版的 MpChart 库](https://gitcode.com/Cangjie-TPC/chart4cj/overview)正在开发中；
+2. `Radio` 组件
+
+期望效果：
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/bar_chart.gif" width="200">
+
 ### 3.全屏登录页面案例
 
 本例介绍各种应用登录页面。在主页面点击跳转到全屏登录页后，显示全屏模态页面，全屏模态页面从下方滑出并覆盖整个屏幕，模态页面内容自定义，此处分为默认一键登录方式和其他登录方式。[详细说明文档](./CangjieAppDevelopment/feature/modalwindow/README.md)。

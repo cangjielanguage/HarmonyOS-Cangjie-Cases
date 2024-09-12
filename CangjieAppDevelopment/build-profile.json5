@@ -55,6 +55,14 @@
     {
       "name": "modalwindow",
       "srcPath": "./feature/modalwindow"
+    },
+    {
+      "name": "secondarylinkage",
+      "srcPath": "./feature/secondarylinkage"
+    },
+    {
+      "name": "utils",
+      "srcPath": "./common/utils"
     }
   ]
 }
