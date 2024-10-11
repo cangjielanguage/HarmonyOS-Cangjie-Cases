@@ -8,6 +8,18 @@
 
 本项目一方面参考 [HarmonyOS-Cases/Cases](https://gitee.com/harmonyos-cases/cases) 的案例集，一方面基于用户反馈的诉求和建议，提供一些使用仓颉开发鸿蒙 NEXT 应用的案例集，方便大家一起学习。
 
+## 配套平台
+
+下载地址：https://developer.huawei.com/consumer/cn/download/
+
+### IDE
+
+DevEco Studio NEXT Beta1(5.0.3.900)
+
+### Cangjie SDK
+
+DevEco Studio NEXT Beta1-Cangjie Plugin(5.0.3.900)
+
 ## 案例目录
 
 ### 9.二级联动实现案例
@@ -91,14 +103,3 @@ TabBar在大部分的APP当中都能够使用到，不同的APP可能存在不�
 <img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/address_exchange.gif" width="200">
 
 
-## 配套平台
-
-下载地址：https://developer.huawei.com/consumer/cn/download/
-
-### IDE
-
-DevEco Studio NEXT Beta1(5.0.3.800)
-
-### Cangjie SDK
-
-DevEco Studio NEXT Beta1-Cangjie Plugin(5.0.3.800)
