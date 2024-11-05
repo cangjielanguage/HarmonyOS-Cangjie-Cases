@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "pendingitems",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

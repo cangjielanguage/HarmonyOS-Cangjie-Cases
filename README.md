@@ -22,6 +22,14 @@ DevEco Studio NEXT Beta1-Cangjie Plugin(5.0.3.900)
 
 ## 案例目录
 
+#### 10.列表编辑实现案例
+
+列表的编辑模式用途十分广泛，常见于待办事项管理、文件管理、备忘录的记录管理等应用场景。列表编辑实现方案可以参考此[详细说明文档](./CangjieAppDevelopment/feature/pendingitems/README.md)。
+
+> 注意：仓颉 ListItem 的 .swipeAction 还有问题，无法左滑弹出图标。
+
+<img src="./CangjieAppDevelopment/entry/src/main/resources/base/media/todo_list.gif" width="200">
+
 ### 9.二级联动实现案例
 
 二级联动是指一个列表（一级列表）的选择结果，来更新另一个列表（二级列表）的选项。二级联动的方案可以参考此[详细说明文档](./CangjieAppDevelopment/feature/secondarylinkage/README.md)。

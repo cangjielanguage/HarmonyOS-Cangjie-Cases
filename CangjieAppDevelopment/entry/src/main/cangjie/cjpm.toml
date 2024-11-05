@@ -29,6 +29,8 @@
     path = "../../../../feature/modalwindow/src/main/cangjie"
   [dependencies.secondarylinkage]
     path = "../../../../feature/secondarylinkage/src/main/cangjie"
+  [dependencies.pendingitems]
+    path = "../../../../feature/pendingitems/src/main/cangjie"
 
 [package]
   cjc-version = "0.48.2"

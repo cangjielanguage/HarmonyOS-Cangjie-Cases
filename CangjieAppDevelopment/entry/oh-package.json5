@@ -11,7 +11,8 @@
     "customtabbar": "file:../feature/customtabbar",
     "addressexchange": "file:../feature/addressexchange",
     "modalwindow": "file:../feature/modalwindow",
-    "secondarylinkage": "file:../feature/secondarylinkage"
+    "secondarylinkage": "file:../feature/secondarylinkage",
+    "pendingitems": "file:../feature/pendingitems"
   }
 }
 
