@@ -1,0 +1,55 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\p30036173\\.ohos\\config\\default_MapForDahan_XmbLX8nm7Apu3yppNBrL14JK43A5uTUFEuZfFbXQ-uo=.cer",
+          "storePassword": "0000001AF901A58D0E2E1F86065F1AECDC07E23F01E474C526933C5CE3574FBAA564C627C313BC565CFF",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001ADFD45037571AC989A9B0030C15A645485F7DD5AACA2B56A48AAD80FCDD47DD3ECECE34623FE5",
+          "profile": "C:\\Users\\p30036173\\.ohos\\config\\default_MapForDahan_XmbLX8nm7Apu3yppNBrL14JK43A5uTUFEuZfFbXQ-uo=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\p30036173\\.ohos\\config\\default_MapForDahan_XmbLX8nm7Apu3yppNBrL14JK43A5uTUFEuZfFbXQ-uo=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
