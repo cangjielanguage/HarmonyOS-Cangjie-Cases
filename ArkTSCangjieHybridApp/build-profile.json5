@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.cer",
+          "storePassword": "0000001B75EFD72A58C411FF7D0F53F0E0D963302A162666AE1045A239648846F52FE9B9BC74C35C28B524",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B606FBC2487C132D2B9DCB55AE7C69065581C1F7FA1114148F317B714E87C590B0260365A573F59",
+          "profile": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",

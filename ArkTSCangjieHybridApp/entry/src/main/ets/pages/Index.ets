@@ -3,7 +3,16 @@ import { hybridModeulData } from '../data/HybridModuleData';
 import { ModuleInfo } from '../model/ModuleInfo';
 import { ModuleList } from '../model/ModuleList';
 
-@Entry
+// 将 LocalStorage 的 getShared() 方法注册到 globalThis
+// 备注：主要用于和仓颉模块交互。
+globalThis.localStorageGetShared = LocalStorage.getShared
+
+// 通过 getShared 接口获取 stage 共享的 LocalStorage 实例
+// 备注：主要用于和仓颉模块交互。
+let storage = LocalStorage.getShared()
+
+// 将 storage 关联到 UI 页面
+@Entry(storage)
 @Component
 struct Index {
   @State currentIndex: number = 0
