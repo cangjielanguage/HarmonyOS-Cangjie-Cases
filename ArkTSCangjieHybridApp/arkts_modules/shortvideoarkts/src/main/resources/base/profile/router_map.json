@@ -1,0 +1,20 @@
+{
+  "routerMap": [
+    {
+      "name": "shortvideoarkts/ShortVideoPage",
+      "pageSourceFile": "src/main/ets/view/ShortVideoPage.ets",
+      "buildFunction": "ShortVideoPageBuilder",
+      "data": {
+        "description": "this is page of short video demo"
+      }
+    },
+    {
+      "name": "shortvideoarkts/VideoSwiperPage",
+      "pageSourceFile": "src/main/ets/view/VideoSwiperPage.ets",
+      "buildFunction": "VideoSwiperPageBuilder",
+      "data": {
+        "description": "this is page of video swiper"
+      }
+    }
+  ]
+}

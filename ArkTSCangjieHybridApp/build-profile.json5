@@ -36,6 +36,14 @@
           ]
         }
       ]
+    },
+    {
+      "name": "shortvideo",
+      "srcPath": "./hybrid_modules/shortvideo",
+    },
+    {
+      "name": "shortvideoarkts",
+      "srcPath": "./arkts_modules/shortvideoarkts"
     }
   ]
 }
