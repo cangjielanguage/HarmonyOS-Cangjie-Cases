@@ -1,3 +1,6 @@
+import { CJHybridComponent } from "cjhybridview";
+import { cjapis } from "./cangjie_api";
+
 @Builder
 export function VideoSwiperPageBuilder(name: string, param: Object) {
   VideoSwiperPage()
@@ -7,9 +10,19 @@ export function VideoSwiperPageBuilder(name: string, param: Object) {
 export struct VideoSwiperPage {
   pageInfos: NavPathStack = new NavPathStack();
 
+  aboutToAppear(): void {
+    // 将arkts方法注册给仓颉侧
+    cjapis.registerJSFunction("RouterBack", () => {
+      this.pageInfos.pop()
+    })
+  }
+
   build() {
     NavDestination() {
-      Text("TODO")
+      CJHybridComponent({
+        library: "ohos_app_cangjie_shortvideo.view",
+        component: "VideoSwiperComponent"
+      })
     }
     .title("视频播放页")
     .hideTitleBar(true)

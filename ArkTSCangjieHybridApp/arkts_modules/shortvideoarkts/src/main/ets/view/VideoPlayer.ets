@@ -35,7 +35,7 @@ export struct VideoPlayer {
   @State showMore: boolean = false
 
   //收藏相关
-  @State isStart: boolean = false
+  @State isStar: boolean = false
 
   //长按相关
   @State isLongPress: boolean = false
@@ -184,14 +184,14 @@ export struct VideoPlayer {
 
             Column({space: 60}) {
               Column({space: 10}) {
-                Image(this.isStart ? $r('app.media.shortvideo_star_yellow') : $r('app.media.shortvideo_star'))
+                Image(this.isStar ? $r('app.media.shortvideo_star_yellow') : $r('app.media.shortvideo_star'))
                   .width(36)
                   .height(36)
-                Text(this.isStart ? '已追剧' : '追剧')
+                Text(this.isStar ? '已追剧' : '追剧')
                   .fontColor(Color.White)
                   .fontSize(14)
               }.onClick(() => {
-                this.isStart = !this.isStart
+                this.isStar = !this.isStar
               })
 
               Row() {
@@ -353,15 +353,15 @@ export struct VideoPlayer {
     }
 
     if (this.isPrepared === true) {
-      this.play();
       this.isPlaying = true;
       this.isOpacity = true;
+      this.play();
     } else {
       let intervalFlag = setInterval(() => {
         if (this.isPrepared === true) {
-          this.play();
           this.isPlaying = true;
           this.isOpacity = true;
+          this.play();
           clearInterval(intervalFlag)
         }
       }, 100);
@@ -516,7 +516,7 @@ export struct VideoPlayer {
           console.info(TAG, 'AVPlayer state released called.');
           break;
         default:
-          console.info(TAG, 'AVPlayer state unknown called.');
+          console.error(TAG, 'AVPlayer state unknown called.');
           break;
       }
     })
@@ -595,7 +595,7 @@ export struct VideoPlayer {
       }
       let state = this.avPlayer.state
       if (state != 'prepared' && state != 'playing' && state != 'paused' && state != 'completed') {
-        console.error(TAG, 'play failed, state is not prepared/playing/paused/completed')
+        console.error(TAG, 'stop failed, state is not prepared/playing/paused/completed')
         return;
       }
       await this.avPlayer.stop();

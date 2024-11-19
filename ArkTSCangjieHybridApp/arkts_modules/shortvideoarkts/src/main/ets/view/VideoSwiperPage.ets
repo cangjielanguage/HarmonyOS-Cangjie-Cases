@@ -24,6 +24,9 @@ export struct VideoSwiperPage {
       Column() {
         if (this.dataSource.totalCount() === 0) {
           Text('视频列表为空')
+            .fontSize(20)
+            .fontColor(Color.Gray)
+            .fontWeight(FontWeight.Medium)
         }
         Stack({ alignContent: Alignment.TopStart }) {
           Swiper(this.swiperController) { // 使用Swiper组件实现滑动轮播显示的能力
@@ -35,7 +38,7 @@ export struct VideoSwiperPage {
                 index: index,
                 firstFlag: this.firstFlag
               })
-            }, (item: VideoData) => JSON.stringify(item))
+            }, (item: VideoData) => item.url)
           }
           .index($$this.curIndex) // 设置当前在容器中显示的子组件的索引值
           .displayCount(1)
