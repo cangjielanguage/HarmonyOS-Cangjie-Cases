@@ -3,7 +3,7 @@
  */
 package ohos_app_cangjie_shortvideo.model
 
-import ohos.component_ndk.*
+import ohos.component.*
 import std.collection.*
 
 public open class BaseDataSource<T> <: IDataSource<T> {

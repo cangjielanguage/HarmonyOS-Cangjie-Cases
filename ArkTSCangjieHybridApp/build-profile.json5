@@ -1,6 +1,19 @@
 {
   "app": {
     "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.cer",
+          "storePassword": "0000001BBFF87D2B0A4A4A35EC00C71AD6555A9D06B7120FFE35DD11BF5C4F0C4C816478A268A76E7DF7E9",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B5B2C0737EEF62AA2D1F2AE14490D16664D56132A79608425D14EBB077A65A3E14DB838C6F60B53",
+          "profile": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.p12"
+        }
+      }
     ],
     "products": [
       {
@@ -45,6 +58,10 @@
     {
       "name": "shortvideoarkts",
       "srcPath": "./arkts_modules/shortvideoarkts"
+    },
+    {
+      "name": "commentlist",
+      "srcPath": "./hybrid_modules/commentlist",
     }
   ]
 }

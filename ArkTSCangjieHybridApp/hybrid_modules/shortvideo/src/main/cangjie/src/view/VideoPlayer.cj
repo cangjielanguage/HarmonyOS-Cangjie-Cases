@@ -5,9 +5,9 @@ package ohos_app_cangjie_shortvideo.view
 
 import ohos.base.*
 import ohos.hybrid_base.*
-import ohos.component_ndk.* //FIXME: UI合一之后，需要修改为非 _ndk 的包
-import ohos.state_manage_ndk.*
-import ohos.state_macro_manage_ndk.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
 import ohos.concurrency.*
 
 import std.time.*

@@ -7,7 +7,8 @@
   "license": "",
   "dependencies": {
     "shortvideoarkts": "file:../arkts_modules/shortvideoarkts",
-    "shortvideo": "file:../hybrid_modules/shortvideo"
+    "shortvideo": "file:../hybrid_modules/shortvideo",
+    "commentlist": "file:../hybrid_modules/commentlist"
   }
 }
 

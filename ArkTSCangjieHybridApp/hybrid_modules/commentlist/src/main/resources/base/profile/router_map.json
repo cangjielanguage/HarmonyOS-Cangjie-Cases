@@ -1,0 +1,12 @@
+{
+  "routerMap": [
+    {
+      "name": "commentlist/ReaderPage",
+      "pageSourceFile": "src/main/ets/view/ReaderPage.ets",
+      "buildFunction": "ReaderPageBuilder",
+      "data": {
+        "description": "this is page of reader comments demo"
+      }
+    }
+  ]
+}
