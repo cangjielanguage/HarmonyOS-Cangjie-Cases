@@ -6,7 +6,8 @@ internal import cj_res_shortvideo.*
 
 import std.collection.*
 
-public let jsfuncs: HashMap<String, JSFunction> = HashMap()
+// 存储注册的 JS 函数
+public let g_jsFunctionMap: HashMap<String, JSFunction> = HashMap()
 
 func registerJSFunction(runtime: JSContext, callInfo: JSCallInfo): JSValue {
     let name = callInfo[0].toString(runtime)
@@ -17,13 +18,13 @@ func registerJSFunction(runtime: JSContext, callInfo: JSCallInfo): JSValue {
         return runtime.undefined().toJSValue()
     }
 
-    if (jsfuncs.contains(name)) {
+    if (g_jsFunctionMap.contains(name)) {
         AppLog.error("[ArkTS InterOp] '${name}' register function failed. reason: name conflict")
         return runtime.undefined().toJSValue()
     }
 
     let fn = arg1.asFunction()
-    jsfuncs.put(name, fn)
+    g_jsFunctionMap.put(name, fn)
 
     AppLog.info("[ArkTS InterOp] '${name}' register function succeed")
 

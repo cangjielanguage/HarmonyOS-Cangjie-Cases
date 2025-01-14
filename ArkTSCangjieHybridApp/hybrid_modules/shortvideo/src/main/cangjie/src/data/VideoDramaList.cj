@@ -3,9 +3,6 @@
  */
 package ohos_app_cangjie_shortvideo.data
 import ohos.base.*
-import ohos.component_ndk.*
-import ohos.state_manage_ndk.*
-import ohos.state_macro_manage_ndk.*
 
 import std.collection.*
 

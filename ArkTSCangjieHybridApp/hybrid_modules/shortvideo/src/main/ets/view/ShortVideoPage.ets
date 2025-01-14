@@ -1,4 +1,4 @@
-import { CJHybridComponent } from "cjhybridview";
+import { CJHybridComponentV2 } from "cjhybridview";
 import { cjapis } from "./cangjie_api";
 
 @Builder
@@ -19,7 +19,7 @@ export struct ShortVideoPage {
 
   build() {
     NavDestination() {
-      CJHybridComponent({
+      CJHybridComponentV2({
         library: "ohos_app_cangjie_shortvideo.view",
         component: "ShortVideoComponent"
       })
