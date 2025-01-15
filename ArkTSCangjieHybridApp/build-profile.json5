@@ -5,13 +5,26 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.cer",
-          "storePassword": "0000001BBFF87D2B0A4A4A35EC00C71AD6555A9D06B7120FFE35DD11BF5C4F0C4C816478A268A76E7DF7E9",
+          "certpath": "C:\\Users\\wangyanji\\.ohos\\config\\default_ArkTSCangjieHybridApp_LiwcviS8uWzJLMWbodZ_pxypa9JMF6Sz7FHkjE2UJPE=.cer",
+          "storePassword": "0000001B402197F473D72B99B7C5EA5AE61F5DDB0C9B7E460A53574FDC132F6AFA4D2C41FD9AE55CA57C54",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B5B2C0737EEF62AA2D1F2AE14490D16664D56132A79608425D14EBB077A65A3E14DB838C6F60B53",
-          "profile": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.p7b",
+          "keyPassword": "0000001B638785D951A95A9AD78C4116F430101D4742F42CF4B9EC49025DABE544324AB1D16CDB2E95698F",
+          "profile": "C:\\Users\\wangyanji\\.ohos\\config\\default_ArkTSCangjieHybridApp_LiwcviS8uWzJLMWbodZ_pxypa9JMF6Sz7FHkjE2UJPE=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\Jerome\\.ohos\\config\\default_ArkTSCangjieHybridApp_xg9dPg_OWDDTFJJ40oIJ2H_CwXocoRJQwXEEkUgE2og=.p12"
+          "storeFile": "C:\\Users\\wangyanji\\.ohos\\config\\default_ArkTSCangjieHybridApp_LiwcviS8uWzJLMWbodZ_pxypa9JMF6Sz7FHkjE2UJPE=.p12"
+        }
+      },
+      {
+        "name": "wangyanji",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\wangyanji\\.ohos\\config\\wangyanji_ArkTSCangjieHybridApp_LiwcviS8uWzJLMWbodZ_pxypa9JMF6Sz7FHkjE2UJPE=.cer",
+          "storePassword": "0000001B8D25124B74E174D7E8B7D720B892933F7BE4141CF0A5E47D3BBEC1ABD6F6F476F6231C58497D4E",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B15B856CB67513EE6C17BDFA0E867227D8F31A08D5599A3FE1BC605DEE81EC3D1EA77C62BD4C0E9",
+          "profile": "C:\\Users\\wangyanji\\.ohos\\config\\wangyanji_ArkTSCangjieHybridApp_LiwcviS8uWzJLMWbodZ_pxypa9JMF6Sz7FHkjE2UJPE=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\wangyanji\\.ohos\\config\\wangyanji_ArkTSCangjieHybridApp_LiwcviS8uWzJLMWbodZ_pxypa9JMF6Sz7FHkjE2UJPE=.p12"
         }
       }
     ],
