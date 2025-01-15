@@ -7,8 +7,8 @@ import ohos.component.*
 import std.collection.*
 
 public open class BaseDataSource<T> <: IDataSource<T> {
-    private let _listenerList: ArrayList<DataChangeListener> = ArrayList()
-    private let _dataList: ArrayList<T>
+    let _listenerList: ArrayList<DataChangeListener> = ArrayList()
+    public let _dataList: ArrayList<T>
 
     public init(list: Array<T>) {
         _dataList = ArrayList(list)
