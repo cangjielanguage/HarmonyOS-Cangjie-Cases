@@ -33,6 +33,8 @@ class CommentsPage {
         "/resources/base/media/label.png"
     ]
 
+    let image = Image("/resource/base/media/flower.png").height(10).width(10)
+
     @State
     var hotCommentsData: BaseDataSource<CommentData> = BaseDataSource<CommentData>([])
 
@@ -186,13 +188,14 @@ class CommentsPage {
                                                     }
                                                         .width(100.percent)
                                                         .maxLines(2)
-                                                        .fontSize(14)
+                                                        .fontSize(12)
+                                                        .lineHeight(16)
                                                         .lineHeight(20)
                                                         .textOverflow(TextOverflow.Ellipsis)
                                                 }
                                             }
                                         )
-                                    } // List                                    )
+                                    }.scrollBar(BarState.Off) // List                                    )
                                 } // Column
                                     .backgroundColor(0xEFEFEF)
                                     .width(100.percent)
@@ -244,11 +247,13 @@ class CommentsPage {
                         // 头像 id level 关注
                         Row() {
                             Row() {
+                                Row(){
                                 Image("/resources/base/media/profile_picture.png")
-                                    .width(10.percent)
+                                    .width(30)
                                     .height(30)
                                     .borderRadius(50)
-                                Text(selectItem.name).fontSize(12).fontColor(0x9C9C9C)
+                                    }.width(40).height(40)
+                                Text(selectItem.name).fontSize(14).fontColor(0x9C9C9C)
 
                                 Text("Lv${selectItem.level}")
                                     .fontSize(10)
@@ -312,7 +317,7 @@ class CommentsPage {
                     // 回复列表
                     // title
                     Row() {
-                        Text("回复${(selectItem.replyList ?? []).size}条")
+                        Text("回复(${(selectItem.replyList ?? []).size}条)")
                             .fontSize(16)
                             .fontColor(Color.BLACK)
                             .height(40)
@@ -342,7 +347,7 @@ class CommentsPage {
                                             Row() {
                                                 Row() {
                                                     // id + level + more
-                                                    Text(replay.name).fontSize(16).fontColor(0x9C9C9C)
+                                                    Text(replay.name).fontSize(14).fontColor(0x9C9C9C)
 
                                                     Text("Lv${replay.level}")
                                                         .fontSize(10)
@@ -370,7 +375,7 @@ class CommentsPage {
                                                     Span("@${replay.to.getOrThrow()}").fontColor(Color.BLUE)
                                                 }
                                                 Span(replay.content).fontColor(Color.BLACK)
-                                            }.width(100.percent).fontSize(16).lineHeight(24)
+                                            }.width(100.percent).fontSize(14).lineHeight(20)
 
                                             // 年月 + 位置 + 回复 + 点赞
                                             Row() {
@@ -435,7 +440,11 @@ class CommentsPage {
 
                 Image("/resources/base/media/face_smiling.png").width(10.percent)
             }.height(60).alignItems(VerticalAlign.Center).justifyContent(FlexAlign.Center)
-        }.width(100.percent).height(100.percent).backgroundColor(Color.WHITE)
+        }.width(100.percent).height(100.percent).backgroundColor(Color.WHITE).onClick(
+            {evt =>
+                // Image("/resource/base/media/flower.png").height(10).width(10)
+            }
+        )
     }
 
     @Builder
@@ -495,7 +504,7 @@ class CommentsPage {
                         buildCommentList(BaseDataSource<CommentData>(sortAllCommonts(showLatest)))
                     }
                 }
-            }.margin(left: 10, right: 10).layoutWeight(1)
+            }.margin(left: 10, right: 10).layoutWeight(1).scrollBar(BarState.Off)
 
             // 评论输入框
             Row() {
@@ -512,6 +521,7 @@ class CommentsPage {
     }
 
     public func build() {
+
         Tabs(controller) { // 暂时不清楚怎么进行页面跳转，用Tabs 偷懒
             TabContent() {
                 buildCommentListMain()
