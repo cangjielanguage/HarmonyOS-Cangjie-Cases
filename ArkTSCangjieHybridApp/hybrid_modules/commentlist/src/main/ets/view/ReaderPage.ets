@@ -10,6 +10,7 @@ export function ReaderPageBuilder() {
 @Component
 export struct ReaderPage {
   pageInfos: NavPathStack = new NavPathStack();
+
   @State showComments: boolean = false
 
   aboutToAppear(): void {
@@ -21,33 +22,15 @@ export struct ReaderPage {
   @Builder
   commentListBuilder() {
     // // Header
-    // Row() {
-    //   Image($r('app.media.arrow_down'))
-    //     .width(20)
-    //     .height(20)
-    //     .onClick(() => {
-    //       this.showComments = false
-    //     })
-    //
-    //   Text('本书更多讨论 >')
-    //     .fontSize(14)
-    //     .backgroundColor(Color.Gray)
-    //     .borderRadius(10)
-    // }
-    // .width('100%')
-    // .justifyContent(FlexAlign.SpaceBetween)
-    // .margin(20)
-    // .onClick(() => {
-    //   // 跳转到小说的讨论页面
-    //   promptAction.showToast({message: 'TODO：跳转到小说的讨论页面'})
-    // })
-
     // 评论列表
-    CJHybridComponentV2({
-      library: 'ohos_app_cangjie_commentlist',
-      component: 'CommentsPage'
-    })
+      CJHybridComponentV2({
+        library: 'ohos_app_cangjie_commentlist',
+        component: 'CommentsPage',
+      })
   }
+
+  @Builder
+
 
   build() {
     NavDestination() {
@@ -61,6 +44,8 @@ export struct ReaderPage {
           .bindSheet($$this.showComments, this.commentListBuilder(), {
             height: '85%',
             backgroundColor: Color.White,
+            dragBar: false,
+            // keyboardAvoidMode: SheetKeyboardAvoidMode.NONE, //设置不避让软键盘，当前版本不支持
             showClose: false,
             onWillAppear: () => {
               console.log("BindSheet onWillAppear.")

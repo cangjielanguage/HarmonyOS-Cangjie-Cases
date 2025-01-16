@@ -8,6 +8,7 @@ import std.sort.*
 
 public class CommentData {
     public CommentData(
+        public let id!: String,
         public let avater!: String,
         public let name!: String,
         public let to!: ?String,
@@ -19,10 +20,25 @@ public class CommentData {
         public let replyList!: ?Array<CommentData>,
         public let upvote!: Int64
     ) {}
+
+    public init() {
+        id= ""
+        avater= ""
+        name= ""
+        to= Option<String>.None
+        level= 0
+        content= ""
+        time= DateTime.of(year: 2024, month: May, dayOfMonth: 12, hour: 8)
+        addr= ""
+        replyTo= Option.None
+        replyList = []
+        upvote = 0
+    }
 }
 
 public let FAKE_COMMENTS: Array<CommentData> = [
     CommentData(
+        id: "commet_1",
         avater: "",
         name: "七猫用户",
         to: Option<String>.None,
@@ -33,6 +49,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
         replyTo: Option.None,
         replyList: [
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户111",
                 to: Option<String>.None,
@@ -45,6 +62,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_abc",
                 avater: "",
                 name: "七猫用户222",
                 to: "七猫用户111",
@@ -57,6 +75,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_abcd",
                 avater: "",
                 name: "七猫用户222",
                 to: "七猫用户111",
@@ -69,6 +88,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_abcds",
                 avater: "",
                 name: "七猫用户333",
                 to: "七猫用户222",
@@ -84,6 +104,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
         upvote: 10
     ),
     CommentData(
+        id: "commet_2",
         avater: "",
         name: "七猫用户2",
         to: Option<String>.None,
@@ -94,6 +115,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
         replyTo: Option.None,
         replyList: [
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户111",
                 to: Option<String>.None,
@@ -106,6 +128,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户222",
                 to: "七猫用户111",
@@ -118,6 +141,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户222",
                 to: "七猫用户111",
@@ -130,6 +154,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户333",
                 to: "七猫用户222",
@@ -145,6 +170,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
         upvote: 10
     ),
     CommentData(
+        id: "commet_3",
         avater: "",
         name: "七猫用户3",
         to: Option<String>.None,
@@ -155,6 +181,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
         replyTo: Option.None,
         replyList: [
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户111",
                 to: Option<String>.None,
@@ -167,6 +194,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户222",
                 to: "七猫用户111",
@@ -179,6 +207,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户222",
                 to: "七猫用户111",
@@ -191,6 +220,7 @@ public let FAKE_COMMENTS: Array<CommentData> = [
                 upvote: 5
             ),
             CommentData(
+                id: "commet_ab",
                 avater: "",
                 name: "七猫用户333",
                 to: "七猫用户222",

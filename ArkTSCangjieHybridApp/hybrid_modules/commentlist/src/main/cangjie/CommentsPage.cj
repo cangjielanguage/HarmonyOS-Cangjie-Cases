@@ -40,6 +40,14 @@ class CommentsPage {
     var showLatest: Bool = true
 
     @State
+    var showDetail: Bool = false
+
+    @State
+    var selectItem: CommentData = CommentData()
+
+    let controller: TabsController = TabsController()
+
+    @State
     var allCommentsData: BaseDataSource<CommentData> = BaseDataSource<CommentData>(sortAllCommonts(false))
 
     var dialogController: CustomDialogController = CustomDialogController(
@@ -70,11 +78,13 @@ class CommentsPage {
                     item: CommentData, _: Int64 => ListItem() {
                         Row() {
                             // 头像
-                            Image("/resources/base/media/profile_picture.png")
-                                .width(15.percent)
-                                .height(50)
-                                .borderRadius(50)
+                            Row() {
+                                Image("/resources/base/media/profile_picture.png")
+                                    .width(35)
+                                    .borderRadius(50)
+                                    .height(35)
                             //.onClick() // TODO: 点击跳转到书友主页
+                            }.width(15.percent)
 
                             Column(5) {
                                 // 姓名 + level + ...
@@ -140,7 +150,7 @@ class CommentsPage {
                                                     }
                                                 )
 
-                                            Text("16").fontSize(14).fontColor(0x9C9C9C).height(14)
+                                            Text("${item.upvote}").fontSize(14).fontColor(0x9C9C9C).height(14)
                                         } //.width(15.percent) // TODO
 
                                     }
@@ -158,7 +168,7 @@ class CommentsPage {
                                     List() {
                                         // TODO 如果没有回复或者回复数量超过3个需要另行处理
                                         ForEach(
-                                            ArrayList<CommentData>(item.replyList.getOrThrow()),
+                                            ArrayList<CommentData>(item.replyList ?? []),
                                             itemGeneratorFunc: {
                                                 replay: CommentData, _: Int64 => ListItem() {
                                                     Text() {
@@ -176,15 +186,27 @@ class CommentsPage {
                                                     }
                                                         .width(100.percent)
                                                         .maxLines(2)
-                                                        .fontSize(16)
+                                                        .fontSize(14)
+                                                        .lineHeight(20)
                                                         .textOverflow(TextOverflow.Ellipsis)
                                                 }
                                             }
                                         )
-                                    } // List
-                                // onClick() // TODO: 点击跳转评论详情
+                                    } // List                                    )
                                 } // Column
-                                    .backgroundColor(0xFAFAFA).width(100.percent)
+                                    .backgroundColor(0xEFEFEF)
+                                    .width(100.percent)
+                                    .borderRadius(10)
+                                    .onClick(
+                                        {
+                                            _ =>
+                                            // 修改ID
+                                            selectItem = item
+                                            controller.changeIndex(1)
+                                        }
+                                    )
+                            //.bindSheet(this.showDetail, buildDetailComment, options: SheetOptions(onDisappear: {=> this.showDetail = false}) )
+                            //.bindSheet(this.showDetail, CommentsDetailPage(),)
                             }.backgroundColor(Color.TRANSPARENT).width(85.percent)
                         }.alignItems(VerticalAlign.Top)
                     }
@@ -193,11 +215,235 @@ class CommentsPage {
         }.scrollBar(BarState.Off) // 不显示滚动条
     }
 
-    public func build() {
+    @Builder
+    func buildDetailComment() {
+        Column() {
+            // 标题
+            Row() {
+                Image("/resources/base/media/icon_left.png")
+                    .width(20)
+                    .height(20)
+                    .onClick({
+                        _ => controller.changeIndex(0)
+                    })
+
+                Text('评论详情').fontSize(16)
+
+                Image("/resources/base/media/more.png")
+                    .width(20)
+                    .height(20)
+                    .onClick({
+                        evt => dialogController.`open`()
+                    })
+            }.width(100.percent).justifyContent(FlexAlign.SpaceBetween).padding(top: 16, bottom: 16, left: 20, right: 20
+            )
+            Scroll() {
+                Column() {
+                    // 主评论
+                    Column(5) {
+                        // 头像 id level 关注
+                        Row() {
+                            Row() {
+                                Image("/resources/base/media/profile_picture.png")
+                                    .width(10.percent)
+                                    .height(30)
+                                    .borderRadius(50)
+                                Text(selectItem.name).fontSize(12).fontColor(0x9C9C9C)
+
+                                Text("Lv${selectItem.level}")
+                                    .fontSize(10)
+                                    .backgroundColor(0xDE79FF)
+                                    .borderRadius(10)
+                                    .padding(6)
+                                    .fontColor(Color.WHITE)
+                            }
+                            Row() {
+                                Text(" + 关注 ").fontSize(10).fontColor(0xFA8C53)
+                            }
+                                .borderRadius(10)
+                                .borderWidth(1)
+                                .backgroundColor(Color.TRANSPARENT)
+                                .borderColor(0xFA8C53)
+                                .height(16)
+                        }.height(40).width(90.percent).justifyContent(FlexAlign.SpaceBetween).align(Alignment.Start)
+                        // 详细评论内容
+                        Text(selectItem.content).fontSize(16).width(90.percent)
+
+                        // 时间 + 点赞
+                        Row() {
+                            Row() {
+                                Text("${selectItem.time.year}-${selectItem.time.monthValue}")
+                                    .fontSize(14)
+                                    .fontColor(0xB2B2B2)
+                            } //.width(85.percent) // TODO
+
+                            // 点赞 + 点赞数量
+                            Row(2) {
+                                Image("/resources/base/media/hand_thumbsup_fill.png")
+                                    .height(20)
+                                    .width(20)
+                                    .onClick(
+                                        {
+                                            event => // 点赞和取消点赞
+                                            AppLog.info("点赞 ${event.windowX} ${event.windowY}")
+                                            Image("/resources/base/media/flower.png")
+                                                .width(15)
+                                                .height(15)
+                                                .position(x: event.windowX, y: event.windowY)
+                                            //.position(x: this.x, y: this.y)
+                                            //.animationStart(animateOpt1)
+                                            //.animationEnd()
+                                        }
+                                    )
+
+                                Text("${selectItem.upvote}").fontSize(14).fontColor(0x9C9C9C).height(14)
+                            } //.width(15.percent) // TODO
+
+                        }
+                            .height(30)
+                            .width(90.percent)
+                            .align(Alignment.Start) // 明确布局方向为水平
+                            .alignItems(VerticalAlign.Center)
+                            .justifyContent(FlexAlign.SpaceBetween)
+                    }.width(90.percent)
+                    //分割线
+                    Divider().strokeWidth(8).color(0xF8F8F8).width(100.percent)
+
+                    // 回复列表
+                    // title
+                    Row() {
+                        Text("回复${(selectItem.replyList ?? []).size}条")
+                            .fontSize(16)
+                            .fontColor(Color.BLACK)
+                            .height(40)
+                        //Row(){}
+                    }
+                        .height(40)
+                        .width(90.percent)
+                        .align(Alignment.Start)
+                        .alignItems(VerticalAlign.Bottom)
+                        .justifyContent(FlexAlign.SpaceBetween)
+
+                    List(space: 10) {
+                        ForEach(
+                            ArrayList<CommentData>(selectItem.replyList ?? []),
+                            itemGeneratorFunc: {
+                                replay: CommentData, _: Int64 => ListItem() {
+                                    Row() {
+                                        // 头像
+                                        Row() {
+                                            Image("/resources/base/media/profile_picture.png")
+                                                .width(35)
+                                                .height(35)
+                                                .borderRadius(50)
+                                        //.onClick() // TODO: 点击跳转到书友主页
+                                        }.width(15.percent)
+                                        Column(6) {
+                                            Row() {
+                                                Row() {
+                                                    // id + level + more
+                                                    Text(replay.name).fontSize(16).fontColor(0x9C9C9C)
+
+                                                    Text("Lv${replay.level}")
+                                                        .fontSize(10)
+                                                        .backgroundColor(0xDE79FF)
+                                                        .borderRadius(10)
+                                                        .padding(6)
+                                                        .fontColor(Color.WHITE)
+                                                }
+
+                                                Image("/resources/base/media/more.png") // 举报
+                                                    .width(20)
+                                                    .height(20)
+                                                    .onClick({
+                                                        evt => dialogController.`open`()
+                                                    })
+                                            }
+                                                .width(100.percent)
+                                                .align(Alignment.Start)
+                                                .alignItems(VerticalAlign.Bottom)
+                                                .justifyContent(FlexAlign.SpaceBetween)
+
+                                            // 内容
+                                            Text() {
+                                                if (replay.to.isSome() && replay.to != selectItem.name) {
+                                                    Span("@${replay.to.getOrThrow()}").fontColor(Color.BLUE)
+                                                }
+                                                Span(replay.content).fontColor(Color.BLACK)
+                                            }.width(100.percent).fontSize(16).lineHeight(24)
+
+                                            // 年月 + 位置 + 回复 + 点赞
+                                            Row() {
+                                                Row(2) {
+                                                    Text("${replay.time.year}-${replay.time.monthValue}")
+                                                        .fontSize(14)
+                                                        .fontColor(0xB2B2B2)
+
+                                                    Text(" 回复").fontSize(14).fontColor(0x9C9C9C)
+                                                } //.width(85.percent) // TODO
+
+                                                // 点赞 + 点赞数量
+                                                Row(2) {
+                                                    Image("/resources/base/media/hand_thumbsup_fill.png")
+                                                        .height(20)
+                                                        .width(20)
+                                                        .onClick(
+                                                            {
+                                                                event => // 点赞和取消点赞
+                                                                AppLog.info("点赞 ${event.windowX} ${event.windowY}")
+                                                                Image("/resources/base/media/flower.png")
+                                                                    .width(15)
+                                                                    .height(15)
+                                                                    .position(x: event.windowX, y: event.windowY)
+                                                                //.position(x: this.x, y: this.y)
+                                                                //.animationStart(animateOpt1)
+                                                                //.animationEnd()
+                                                            }
+                                                        )
+
+                                                    Text("${replay.upvote}")
+                                                        .fontSize(14)
+                                                        .fontColor(0x9C9C9C)
+                                                        .height(14)
+                                                } //.width(15.percent) // TODO
+
+                                            }
+                                                .height(24)
+                                                .width(100.percent)
+                                                .align(Alignment.Start) // 明确布局方向为水平
+                                                .alignItems(VerticalAlign.Bottom)
+                                                .justifyContent(FlexAlign.SpaceBetween)
+                                        }.width(85.percent)
+                                    }.alignItems(VerticalAlign.Top)
+                                }
+                            }
+                        )
+                    }.width(90.percent)
+                }
+            }.height(80.percent).scrollBar(BarState.Off)
+            // 评论输入框
+            Row() {
+                Image("/resources/base/media/pencil_line_1.png").width(10.percent)
+
+                TextArea(placeholder: "回复${selectItem.name}")
+                    .width(80.percent)
+                    .placeholderColor(Color.GRAY)
+                    .onBlur({
+                        =>
+                    // TODO： 键盘消失
+                    })
+
+                Image("/resources/base/media/face_smiling.png").width(10.percent)
+            }.height(60).alignItems(VerticalAlign.Center).justifyContent(FlexAlign.Center)
+        }.width(100.percent).height(100.percent).backgroundColor(Color.WHITE)
+    }
+
+    @Builder
+    func buildCommentListMain() {
         Column {
             // Header
             Row() {
-                Image("/resources/base/media/arrow_down.png")
+                Image("/resources/base/media/icon_down.png")
                     .width(20)
                     .height(20)
                     .onClick(
@@ -252,11 +498,10 @@ class CommentsPage {
             }.margin(left: 10, right: 10).layoutWeight(1)
 
             // 评论输入框
-            // 评论输入框
             Row() {
                 Image("/resources/base/media/pencil_line_1.png").width(10.percent)
 
-                TextArea(placeholder: "发条评论吧~").width(80.percent).onBlur({
+                TextArea(placeholder: "发条评论吧~").width(80.percent).placeholderColor(Color.GRAY).onBlur({
                     =>
                 // TODO： 键盘消失
                 })
@@ -264,6 +509,17 @@ class CommentsPage {
                 Image("/resources/base/media/face_smiling.png").width(10.percent)
             }.height(60).alignItems(VerticalAlign.Center).justifyContent(FlexAlign.Center)
         }.width(100.percent).height(100.percent).backgroundColor(Color.WHITE)
+    }
+
+    public func build() {
+        Tabs(controller) { // 暂时不清楚怎么进行页面跳转，用Tabs 偷懒
+            TabContent() {
+                buildCommentListMain()
+            }
+            TabContent() {
+                buildDetailComment()
+            }
+        }.barHeight(0).scrollable(false) // 不显示 bar
     }
 }
 
